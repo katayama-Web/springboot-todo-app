@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+	 rel="stylesheet">	
+	<meta charset="UTF-8">
+	<title>ToDo-App</title>
+</head>
+<body>
+<div class="container mt-5">
+<h1 class="mb-4">ToDo-App</h1>
+
+<form th:action="@{/add}" th:object="${todoForm}" method="post" class="row g-2">
+
+    <input type="text" th:field="*{title}" placeholder="タイトル" class="form-control">
+
+    <button type="submit" class="btn btn-success">
+        追加
+    </button>
+
+    <div
+        th:if="${#fields.hasErrors('title')}"
+        th:errors="*{title}">
+    </div>
+
+</form>
+
+<hr>
+
+<h2>ToDo一覧</h2>
+
+<table class="table table-striped">
+	<thead>
+		<tr>
+			<th>タイトル</th>
+			<th>操作</th>
+		</tr>
+	</thead>
+	<tbody>
+	<tr th:each="todo : ${todos}">
+		<td th:text="${todo.title}"></td>
+		<td>
+		<a th:href="@{/edit/{id}(id=${todo.id})}"class="btn btn-primary btn-sm">
+			編集
+		</a>
+		
+		<form th:action="@{/delete/{id}(id=${todo.id})}"
+		method="post"
+		style="display:inline;">
+		
+		<button type="submit"class="btn btn-danger btn-sm">
+			削除
+		</button>
+	</form>
+	</td>
+	</tr>
+	</tbody>
+</table >
+</div>
+</body>
+</html>
